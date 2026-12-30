@@ -100,9 +100,10 @@ else()
 			ExternalProject_Add(luajit
 				PREFIX "${PROJECT_BINARY_DIR}/luajit-prefix"
 					GIT_REPOSITORY "https://github.com/LuaJIT/LuaJIT"
-					GIT_TAG "f3c856915b4ce7ccd24341e8ac73e8a9fd934171"
+					GIT_TAG "8e6520a7aecd0517e792b359afbbfd7274791f5f"
 				CONFIGURE_COMMAND ""
-				BUILD_COMMAND msvcbuild.bat static
+				# msvcbuild.bat targets x64 unless VSCMD_ARG_TGT_ARCH is "arm64"; MSBuild doesn't set it
+				BUILD_COMMAND ${CMAKE_COMMAND} -E env VSCMD_ARG_TGT_ARCH=$<LOWER_CASE:${CMAKE_VS_PLATFORM_NAME}> msvcbuild.bat static
 				BUILD_BYPRODUCTS ${LUAJIT_LIB}
 				BINARY_DIR "${LUAJIT_SRC}"
 				INSTALL_COMMAND "")
