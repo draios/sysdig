@@ -65,6 +65,8 @@ else()
 		set(CONTAINER_LIBRARY
 			"${CMAKE_BINARY_DIR}/container_plugin-prefix/src/container_plugin/plugins/container/${CMAKE_BUILD_TYPE}/container.${CONTAINER_LIB_EXT}"
 		)
+		# RE-flex's NEON check runs a debug executable that aborts on Windows arm64 and can hang CI
+		set(CONTAINER_CMAKE_ARGS -DUSE_NEON=OFF)
 	else()
 		set(CONTAINER_LIBRARY
 			"${CMAKE_BINARY_DIR}/container_plugin-prefix/src/container_plugin/plugins/container/libcontainer.${CONTAINER_LIB_EXT}"
@@ -80,7 +82,7 @@ else()
 			BUILD_IN_SOURCE 1
 			BUILD_BYPRODUCTS "${CONTAINER_LIBRARY}"
 			CONFIGURE_COMMAND
-			${CMAKE_COMMAND} . -DENABLE_ASYNC=OFF -G "${CMAKE_GENERATOR}"
+			${CMAKE_COMMAND} . -DENABLE_ASYNC=OFF ${CONTAINER_CMAKE_ARGS} -G "${CMAKE_GENERATOR}"
 			BUILD_COMMAND ${CMAKE_COMMAND} --build . --config ${CMAKE_BUILD_TYPE}
 			INSTALL_COMMAND ""
 		)
